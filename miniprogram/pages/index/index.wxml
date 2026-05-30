@@ -1,0 +1,87 @@
+<view class="page" style="padding-top:{{navBarHeight}}px">
+  <!-- 自定义导航栏 -->
+  <view class="nav-bar" style="height:{{navBarHeight}}px;padding-top:{{statusBarHeight}}px">
+    <image class="nav-logo" src="{{schoolLogo || '/images/default-school.png'}}" mode="aspectFill" />
+    <text class="nav-title">{{schoolName || '校园墙'}}</text>
+    <view class="nav-search" bindtap="onSearchFocus">
+      <text class="search-icon">⌕</text>
+      <input
+        class="search-input"
+        placeholder="搜索帖子"
+        placeholder-class="search-placeholder"
+        value="{{keyword}}"
+        bindinput="onSearchInput"
+        bindconfirm="onSearchConfirm"
+        confirm-type="search"
+      />
+    </view>
+  </view>
+
+  <!-- 添加小程序横幅 -->
+  <view class="banner" wx:if="{{showBanner}}">
+    <view class="banner-left">
+      <text class="banner-text">添加到我的小程序，下次进入校园圈更方便</text>
+    </view>
+    <view class="banner-mid">
+      <text class="banner-hand">↑</text>
+    </view>
+    <view class="banner-close" bindtap="onCloseBanner">
+      <text class="banner-x">×</text>
+    </view>
+  </view>
+
+  <!-- 5宫格快捷功能区 -->
+  <view class="grid-card">
+    <view class="grid-row">
+      <view class="grid-item" wx:for="{{gridItems}}" wx:key="index" bindtap="onGridTap" data-index="{{index}}">
+        <view class="grid-icon">
+          <text>{{item.num}}</text>
+        </view>
+        <text class="grid-text">{{item.text}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 热门帖子 -->
+  <view class="hot-card" wx:if="{{hotPosts.length > 0}}">
+    <view class="hot-header">
+      <text class="hot-header-icon">✦</text>
+      <text class="hot-header-title">热门帖子</text>
+    </view>
+    <view class="hot-body">
+      <swiper class="hot-swiper" vertical autoplay circular interval="3000" duration="600">
+        <swiper-item wx:for="{{hotPosts}}" wx:key="id">
+          <view class="hot-item">
+            <text class="hot-rank rank-{{index}}">{{index + 1}}</text>
+            <text class="hot-title">{{item.content}}</text>
+            <text class="hot-label">热</text>
+          </view>
+        </swiper-item>
+      </swiper>
+    </view>
+  </view>
+
+  <!-- 分类 -->
+  <view class="top-bar">
+    <scroll-view class="categories" scroll-x>
+      <text wx:for="{{categories}}" wx:key="index"
+        class="cat-item {{category === item ? 'active' : ''}}"
+        data-cat="{{item}}" bindtap="onCategoryTap"
+      >{{item || '全部'}}</text>
+    </scroll-view>
+    <text class="sort-btn" bindtap="onSortTap">{{sort === 'new' ? '最新 ▼' : '最热 ▼'}}</text>
+  </view>
+
+  <!-- 帖子列表 -->
+  <view class="list">
+    <block wx:for="{{posts}}" wx:key="id">
+      <post-card post="{{item}}" />
+    </block>
+  </view>
+
+  <view class="loading" wx:if="{{loading}}">加载中...</view>
+  <view class="no-more" wx:if="{{!hasMore && posts.length > 0}}">没有更多了</view>
+  <view class="empty" wx:if="{{posts.length === 0 && !loading}}">
+    <text>暂无帖子，快去发布吧～</text>
+  </view>
+</view>

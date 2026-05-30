@@ -1,0 +1,14 @@
+<view class="page">
+  <block wx:for="{{posts}}" wx:key="id">
+    <view class="post-item" data-id="{{item.id}}" bindtap="onPostTap">
+      <view class="post-content">{{item.content}}</view>
+      <view class="post-meta">
+        <text class="status {{item.status}}">
+          {{item.status === 'approved' ? '已通过' : item.status === 'pending' ? '审核中' : item.status === 'rejected' ? '已拒绝' : item.status}}
+        </text>
+        <text class="time">{{item.timeText}}</text>
+      </view>
+    </view>
+  </block>
+  <view class="empty" wx:if="{{posts.length === 0}}">暂无内容</view>
+</view>

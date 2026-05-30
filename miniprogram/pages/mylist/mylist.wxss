@@ -1,0 +1,48 @@
+.page {
+  padding: 24rpx;
+  background: #f2f2f7;
+  min-height: 100vh;
+}
+.post-item {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  margin-bottom: 14rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+}
+.post-content {
+  font-size: 28rpx;
+  line-height: 1.6;
+  color: #1c1c1e;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  margin-bottom: 12rpx;
+}
+.post-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 22rpx;
+}
+.status {
+  color: #8e8e93;
+}
+.status.pending {
+  color: #FF9500;
+}
+.status.approved {
+  color: #34C759;
+}
+.status.rejected {
+  color: #FF3B30;
+}
+.time {
+  color: #aeaeb2;
+}
+.empty {
+  text-align: center;
+  padding: 80rpx;
+  color: #aeaeb2;
+  font-size: 26rpx;
+}

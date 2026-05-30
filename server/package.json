@@ -1,0 +1,34 @@
+{
+  "name": "campus-wall-server",
+  "version": "1.0.0",
+  "description": "校园墙 SaaS 后端服务",
+  "type": "module",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "seed": "node seed.js",
+    "db:migrate": "npx prisma migrate dev",
+    "db:studio": "npx prisma studio"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@koa/cors": "^5.0.0",
+    "@koa/router": "^15.5.0",
+    "@prisma/client": "^5.22.0",
+    "axios": "^1.16.1",
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^17.4.2",
+    "jsonwebtoken": "^9.0.3",
+    "koa": "^3.2.1",
+    "koa-body": "^8.0.0",
+    "koa-bodyparser": "^4.4.1",
+    "koa-static": "^5.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14",
+    "prisma": "^5.22.0"
+  }
+}

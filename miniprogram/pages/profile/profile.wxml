@@ -1,0 +1,16 @@
+<view class="page">
+  <view class="section" bindtap="onChangeAvatar">
+    <text class="label">头像</text>
+    <view class="avatar-right">
+      <image class="avatar" src="{{avatar || '/images/default-avatar.png'}}" mode="aspectFill" />
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <text class="label">昵称</text>
+    <input class="nickname-input" value="{{nickname}}" bindinput="onNicknameInput" placeholder="请输入昵称" />
+  </view>
+
+  <button class="save-btn" bindtap="onSave">保存</button>
+</view>

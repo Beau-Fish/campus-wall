@@ -1,0 +1,20 @@
+<view class="tab-bar">
+  <block wx:for="{{list}}" wx:key="index">
+    <view
+      class="tab-item {{index === 2 ? 'tab-center' : ''}} {{selected === index ? 'active' : ''}}"
+      data-index="{{index}}"
+      data-path="{{item.pagePath}}"
+      bindtap="switchTab"
+    >
+      <block wx:if="{{index === 2}}">
+        <view class="publish-btn">
+          <text class="publish-plus">＋</text>
+        </view>
+      </block>
+      <block wx:else>
+        <text class="tab-icon {{item.iconClass}}">{{item.icon}}</text>
+        <text class="tab-text">{{item.text}}</text>
+      </block>
+    </view>
+  </block>
+</view>

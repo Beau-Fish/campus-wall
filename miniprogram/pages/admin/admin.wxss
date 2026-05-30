@@ -1,0 +1,113 @@
+.page {
+  padding-bottom: 24rpx;
+  background: #f2f2f7;
+  min-height: 100vh;
+}
+.tabs {
+  display: flex;
+  background: #fff;
+  padding: 0 24rpx;
+  margin-bottom: 16rpx;
+  border-bottom: 0.5px solid #e5e5ea;
+}
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 24rpx 0;
+  font-size: 26rpx;
+  color: #8e8e93;
+  border-bottom: 4rpx solid transparent;
+  margin-bottom: -0.5px;
+}
+.tab.active {
+  color: #007AFF;
+  border-bottom-color: #007AFF;
+}
+.card {
+  background: #fff;
+  margin: 0 24rpx 14rpx;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 14rpx;
+}
+.nickname {
+  font-size: 26rpx;
+  color: #1c1c1e;
+  font-weight: 500;
+}
+.time {
+  font-size: 20rpx;
+  color: #aeaeb2;
+}
+.content {
+  font-size: 28rpx;
+  line-height: 1.6;
+  color: #1c1c1e;
+  margin-bottom: 16rpx;
+}
+.images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+  margin-bottom: 18rpx;
+}
+.img {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 12rpx;
+}
+.actions {
+  display: flex;
+  gap: 14rpx;
+  border-top: 0.5px solid #f2f2f7;
+  padding-top: 18rpx;
+}
+.btn {
+  flex: 1;
+  font-size: 24rpx;
+  border-radius: 16rpx;
+}
+.btn.approve {
+  background: #34C759;
+  color: #fff;
+  border: none;
+}
+.btn.reject {
+  background: #fff;
+  color: #FF3B30;
+  border: 1rpx solid #FF3B30;
+}
+.status-tag {
+  display: flex;
+  justify-content: space-between;
+  border-top: 0.5px solid #f2f2f7;
+  padding-top: 18rpx;
+}
+.tag {
+  font-size: 22rpx;
+  padding: 4rpx 14rpx;
+  border-radius: 8rpx;
+}
+.tag.approved {
+  background: rgba(52, 199, 89, 0.1);
+  color: #34C759;
+}
+.tag.rejected {
+  background: rgba(255, 59, 48, 0.08);
+  color: #FF3B30;
+}
+.reason {
+  font-size: 22rpx;
+  color: #8e8e93;
+}
+.empty {
+  text-align: center;
+  padding: 80rpx;
+  color: #aeaeb2;
+  font-size: 26rpx;
+}

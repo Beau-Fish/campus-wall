@@ -1,0 +1,74 @@
+<view class="page">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <text class="search-icon">⌕</text>
+    <input
+      class="search-input"
+      placeholder="搜索帖子和文章"
+      placeholder-class="search-placeholder"
+      value="{{keyword}}"
+      bindinput="onSearchInput"
+      bindconfirm="onSearchConfirm"
+      confirm-type="search"
+    />
+  </view>
+
+  <!-- 搜索历史 -->
+  <view class="section" wx:if="{{!showResult}}">
+    <view class="section-header">
+      <text class="section-title">搜索历史</text>
+      <text class="section-action" bindtap="onClearHistory">清空</text>
+    </view>
+    <view wx:if="{{searchHistory.length === 0}}">
+      <text class="empty-hint">暂无搜索记录~</text>
+    </view>
+    <view wx:else class="history-list">
+      <text
+        wx:for="{{searchHistory}}"
+        wx:key="index"
+        class="history-item"
+        bindtap="onHistoryTap"
+        data-keyword="{{item}}"
+      >{{item}}</text>
+    </view>
+    <view class="divider"></view>
+  </view>
+
+  <!-- 热门帖子榜单 -->
+  <view class="section" wx:if="{{!showResult}}">
+    <view class="section-header">
+      <view class="section-title-row">
+        <text class="fire-icon">✦</text>
+        <text class="section-title">热门帖子</text>
+      </view>
+      <text class="section-subtitle">大家都在看</text>
+    </view>
+
+    <view class="rank-list">
+      <view
+        wx:for="{{hotPosts}}"
+        wx:key="id"
+        class="rank-item"
+        bindtap="onRankItemTap"
+        data-id="{{item.id}}"
+      >
+        <text class="rank-num rank-{{index}}">{{index + 1}}</text>
+        <text class="rank-title">{{item.content}}</text>
+        <text class="rank-heat">{{item.viewCount || item.likeCount || 0}} 热度</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 搜索结果 -->
+  <view class="search-result" wx:if="{{showResult}}">
+    <block wx:for="{{searchPosts}}" wx:key="id">
+      <view class="result-item" bindtap="onPostTap" data-id="{{item.id}}">
+        <text class="result-title">{{item.title || item.content}}</text>
+        <text class="result-heat">{{item.viewCount || 0}} 浏览</text>
+      </view>
+    </block>
+    <view class="empty-hint" wx:if="{{searchPosts.length === 0}}">
+      未找到相关帖子
+    </view>
+  </view>
+</view>

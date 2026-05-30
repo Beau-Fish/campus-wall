@@ -1,0 +1,40 @@
+<view class="page" wx:if="{{post}}">
+  <view class="post-detail">
+    <view class="header">
+      <image class="avatar" src="{{post.author.avatar || '/images/default-avatar.png'}}" mode="aspectFill" />
+      <view class="info">
+        <text class="nickname">{{post.author.nickname}}</text>
+        <text class="time">{{post.timeText}}</text>
+      </view>
+      <text class="category">{{post.category}}</text>
+    </view>
+    <view class="content">{{post.content}}</view>
+    <view class="images" wx:if="{{post.images && post.images.length > 0}}">
+      <image wx:for="{{post.images}}" wx:key="index" src="{{item}}" mode="widthFix" class="post-img" data-index="{{index}}" catchtap="onPreview" />
+    </view>
+    <view class="actions">
+      <text class="action {{post.isLiked ? 'liked' : ''}}" bindtap="onLike">赞 {{post.likeCount}}</text>
+      <text class="action">评 {{post.commentCount}}</text>
+      <text class="action">阅 {{post.viewCount}}</text>
+    </view>
+  </view>
+
+  <view class="comments">
+    <text class="title">评论 ({{comments.length}})</text>
+    <block wx:for="{{comments}}" wx:key="id">
+      <comment-item comment="{{item}}" bind:reply="onReply" />
+    </block>
+  </view>
+
+  <view class="input-bar">
+    <input
+      class="input"
+      placeholder="{{replyTo ? '回复评论...' : '写评论...'}}"
+      value="{{commentText}}"
+      bindinput="onCommentInput"
+      confirm-type="send"
+      bindconfirm="onSendComment"
+    />
+    <button class="send-btn" bindtap="onSendComment" size="mini">发送</button>
+  </view>
+</view>

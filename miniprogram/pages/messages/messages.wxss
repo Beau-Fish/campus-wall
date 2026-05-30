@@ -1,0 +1,155 @@
+.page {
+  background: #f2f2f7;
+  min-height: 100vh;
+  font-family: -apple-system, 'Helvetica Neue', sans-serif;
+}
+
+/* ===== 顶部功能按钮 ===== */
+.action-bar {
+  display: flex;
+  gap: 16rpx;
+  padding: 24rpx;
+}
+.action-btn {
+  flex: 1;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 48rpx 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+}
+.action-left {
+  display: flex;
+  align-items: center;
+}
+.action-icon {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16rpx;
+}
+.icon-like {
+  background: #1c1c1e;
+}
+.icon-comment {
+  background: #1c1c1e;
+}
+.icon-svg {
+  color: #fff;
+  font-size: 28rpx;
+}
+.action-text {
+  font-size: 28rpx;
+  color: #1c1c1e;
+  font-weight: 500;
+}
+.action-badge {
+  background: #FF3B30;
+  color: #fff;
+  font-size: 20rpx;
+  font-weight: 600;
+  min-width: 32rpx;
+  height: 32rpx;
+  line-height: 32rpx;
+  text-align: center;
+  border-radius: 16rpx;
+  padding: 0 8rpx;
+  margin-left: 10rpx;
+}
+.action-arrow {
+  font-size: 36rpx;
+  color: #c7c7cc;
+}
+
+/* ===== 空状态 ===== */
+.empty-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 200rpx;
+}
+.empty-icon {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 50%;
+  background: #e8e8ed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 36rpx;
+}
+.empty-icon-text {
+  font-size: 56rpx;
+  color: #aeaeb2;
+}
+.empty-title {
+  font-size: 30rpx;
+  color: #3a3a3c;
+  font-weight: 600;
+  margin-bottom: 12rpx;
+}
+.empty-desc {
+  font-size: 24rpx;
+  color: #8e8e93;
+  max-width: 400rpx;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* ===== 通知列表 ===== */
+.noti-list {
+  margin: 0 24rpx;
+}
+.noti-item {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  margin-bottom: 12rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+}
+.noti-avatar {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+  background: #f2f2f7;
+}
+.noti-body {
+  flex: 1;
+}
+.noti-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 4rpx;
+}
+.noti-name {
+  font-size: 26rpx;
+  color: #1c1c1e;
+  font-weight: 500;
+  margin-right: 8rpx;
+}
+.noti-action {
+  font-size: 24rpx;
+  color: #8e8e93;
+}
+.noti-time {
+  font-size: 20rpx;
+  color: #aeaeb2;
+}
+.noti-dot {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  background: #FF3B30;
+  flex-shrink: 0;
+  margin-left: 12rpx;
+}

@@ -1,0 +1,18 @@
+<view class="card" bindtap="onTap">
+  <view class="header">
+    <image class="avatar" src="{{post.author.avatar || '/images/default-avatar.png'}}" mode="aspectFill" />
+    <text class="nickname">{{post.author.nickname}}</text>
+    <text class="category">{{post.category}}</text>
+  </view>
+  <view class="content">{{post.content}}</view>
+  <view class="images" wx:if="{{post.images && post.images.length > 0}}">
+    <image wx:for="{{post.images}}" wx:key="index" src="{{item}}" mode="aspectFill" class="post-img" data-index="{{index}}" catchtap="onPreview" />
+  </view>
+  <view class="footer">
+    <text class="time">{{timeText}}</text>
+    <view class="actions">
+      <text class="action">赞 {{post.likeCount}}</text>
+      <text class="action">评 {{post.commentCount}}</text>
+    </view>
+  </view>
+</view>

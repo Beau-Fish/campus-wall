@@ -1,0 +1,216 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model School {
+  id        Int       @id @default(autoincrement()) @db.UnsignedInt
+  name      String    @db.VarChar(100)
+  code      String    @unique @db.VarChar(50)
+  logo      String?   @db.VarChar(500)
+  status    Int       @default(1) @db.TinyInt
+  config    Json?
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+
+  users         User[]
+  posts         Post[]
+  comments      Comment[]
+  likes         Like[]
+  notifications Notification[]
+  announcements Announcement[]
+  reports       Report[]
+  auditLogs     AuditLog[]
+
+  @@map("schools")
+}
+
+model User {
+  id        Int       @id @default(autoincrement()) @db.UnsignedInt
+  schoolId  Int       @map("school_id") @db.UnsignedInt
+  openid    String    @db.VarChar(100)
+  unionid   String?   @db.VarChar(100)
+  username  String?
+  password  String?
+  nickname  String?   @db.VarChar(50)
+  avatar    String?   @db.VarChar(500)
+  role      Role      @default(user)
+  status    Int       @default(1) @db.TinyInt
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+
+  school        School  @relation(fields: [schoolId], references: [id])
+  posts         Post[]
+  comments      Comment[]
+  likes         Like[]
+  auditedPosts  Post[]  @relation("Auditor")
+  notifications     Notification[] @relation("NotiUser")
+  sentNotifications Notification[] @relation("NotiFrom")
+  reports         Report[]
+  auditLogs       AuditLog[]
+
+  @@unique([openid, schoolId], map: "uk_openid_school")
+  @@index([schoolId], map: "idx_school_id")
+  @@map("users")
+}
+
+enum Role {
+  user
+  admin
+  super_admin
+}
+
+model Post {
+  id           Int        @id @default(autoincrement()) @db.UnsignedInt
+  schoolId     Int        @map("school_id") @db.UnsignedInt
+  userId       Int        @map("user_id") @db.UnsignedInt
+  content      String     @db.Text
+  images       Json?
+  category     String     @default("general") @db.VarChar(50)
+  isAnonymous  Int        @default(0) @map("is_anonymous") @db.TinyInt
+  status       PostStatus @default(pending)
+  auditReason  String?    @map("audit_reason") @db.VarChar(200)
+  auditBy      Int?       @map("audit_by") @db.UnsignedInt
+  auditAt      DateTime?  @map("audit_at")
+  viewCount    Int        @default(0) @map("view_count") @db.UnsignedInt
+  likeCount    Int        @default(0) @map("like_count") @db.UnsignedInt
+  commentCount Int        @default(0) @map("comment_count") @db.UnsignedInt
+  createdAt    DateTime   @default(now()) @map("created_at")
+  updatedAt    DateTime   @updatedAt @map("updated_at")
+
+  school   School    @relation(fields: [schoolId], references: [id])
+  author   User      @relation(fields: [userId], references: [id])
+  auditor  User?     @relation("Auditor", fields: [auditBy], references: [id])
+  comments Comment[]
+  reports  Report[]
+
+  @@index([schoolId, status, createdAt(sort: Desc)], map: "idx_school_status")
+  @@index([userId], map: "idx_user_id")
+  @@map("posts")
+}
+
+enum PostStatus {
+  pending
+  approved
+  rejected
+  deleted
+}
+
+model Comment {
+  id        Int      @id @default(autoincrement()) @db.UnsignedInt
+  schoolId  Int      @map("school_id") @db.UnsignedInt
+  postId    Int      @map("post_id") @db.UnsignedInt
+  userId    Int      @map("user_id") @db.UnsignedInt
+  parentId  Int?     @map("parent_id") @db.UnsignedInt
+  content   String   @db.VarChar(500)
+  status    Int      @default(1) @db.TinyInt
+  likeCount Int      @default(0) @map("like_count") @db.UnsignedInt
+  createdAt DateTime @default(now()) @map("created_at")
+
+  school School @relation(fields: [schoolId], references: [id])
+  post   Post   @relation(fields: [postId], references: [id])
+  user   User   @relation(fields: [userId], references: [id])
+
+  @@index([postId, createdAt], map: "idx_post_id")
+  @@index([userId], map: "idx_user_id")
+  @@map("comments")
+}
+
+model Like {
+  id         Int        @id @default(autoincrement()) @db.UnsignedInt
+  schoolId   Int        @map("school_id") @db.UnsignedInt
+  userId     Int        @map("user_id") @db.UnsignedInt
+  targetType TargetType @map("target_type")
+  targetId   Int        @map("target_id") @db.UnsignedInt
+  createdAt  DateTime   @default(now()) @map("created_at")
+
+  school School @relation(fields: [schoolId], references: [id])
+  user   User   @relation(fields: [userId], references: [id])
+
+  @@unique([userId, targetType, targetId], map: "uk_user_target")
+  @@index([targetType, targetId], map: "idx_target")
+  @@map("likes")
+}
+
+enum TargetType {
+  post
+  comment
+}
+
+model Notification {
+  id        Int      @id @default(autoincrement()) @db.UnsignedInt
+  schoolId  Int      @map("school_id") @db.UnsignedInt
+  userId    Int      @map("user_id") @db.UnsignedInt
+  fromId    Int      @map("from_id") @db.UnsignedInt
+  type      NotiType
+  postId    Int?     @map("post_id") @db.UnsignedInt
+  commentId Int?     @map("comment_id") @db.UnsignedInt
+  isRead    Int      @default(0) @map("is_read") @db.TinyInt
+  createdAt DateTime @default(now()) @map("created_at")
+
+  school  School    @relation(fields: [schoolId], references: [id])
+  user    User      @relation("NotiUser", fields: [userId], references: [id])
+  from    User      @relation("NotiFrom", fields: [fromId], references: [id])
+
+  @@index([userId, isRead, createdAt(sort: Desc)], map: "idx_user_read")
+  @@map("notifications")
+}
+
+enum NotiType {
+  like
+  comment
+}
+
+model Announcement {
+  id        Int      @id @default(autoincrement()) @db.UnsignedInt
+  schoolId  Int      @map("school_id") @db.UnsignedInt
+  content   String   @db.Text
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  school School @relation(fields: [schoolId], references: [id])
+
+  @@index([schoolId, createdAt(sort: Desc)], map: "idx_school_created")
+  @@map("announcements")
+}
+
+model Report {
+  id        Int          @id @default(autoincrement()) @db.UnsignedInt
+  schoolId  Int          @map("school_id") @db.UnsignedInt
+  postId    Int          @map("post_id") @db.UnsignedInt
+  userId    Int          @map("user_id") @db.UnsignedInt
+  reason    String       @db.VarChar(200)
+  status    ReportStatus @default(pending)
+  createdAt DateTime     @default(now()) @map("created_at")
+  updatedAt DateTime     @updatedAt @map("updated_at")
+
+  school School @relation(fields: [schoolId], references: [id])
+  post   Post   @relation(fields: [postId], references: [id])
+  user   User   @relation(fields: [userId], references: [id])
+
+  @@index([schoolId, status, createdAt(sort: Desc)], map: "idx_school_status")
+  @@map("reports")
+}
+
+enum ReportStatus {
+  pending
+  handled
+}
+
+model AuditLog {
+  id        Int      @id @default(autoincrement()) @db.UnsignedInt
+  schoolId  Int      @map("school_id") @db.UnsignedInt
+  userId    Int      @map("user_id") @db.UnsignedInt
+  action    String   @db.VarChar(200)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  school School @relation(fields: [schoolId], references: [id])
+  user   User   @relation(fields: [userId], references: [id])
+
+  @@index([schoolId, createdAt(sort: Desc)], map: "idx_school_created")
+  @@map("audit_logs")
+}

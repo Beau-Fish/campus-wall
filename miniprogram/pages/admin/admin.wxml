@@ -1,0 +1,44 @@
+<view class="page">
+  <view class="tabs">
+    <text
+      class="tab {{tab === 'pending' ? 'active' : ''}}"
+      data-tab="pending"
+      bindtap="onTabTap"
+    >待审核</text>
+    <text
+      class="tab {{tab === 'approved' ? 'active' : ''}}"
+      data-tab="approved"
+      bindtap="onTabTap"
+    >已通过</text>
+    <text
+      class="tab {{tab === 'rejected' ? 'active' : ''}}"
+      data-tab="rejected"
+      bindtap="onTabTap"
+    >已拒绝</text>
+  </view>
+
+  <view class="list">
+    <block wx:for="{{posts}}" wx:key="id">
+      <view class="card">
+        <view class="header">
+          <text class="nickname">{{item.author.nickname}}</text>
+          <text class="time">{{item.createdAt}}</text>
+        </view>
+        <view class="content">{{item.content}}</view>
+        <view class="images" wx:if="{{item.images && item.images.length > 0}}">
+          <image wx:for="{{item.images}}" wx:key="index" src="{{item}}" mode="aspectFill" class="img" />
+        </view>
+        <view class="actions" wx:if="{{tab === 'pending'}}">
+          <button class="btn approve" size="mini" data-id="{{item.id}}" bindtap="onApprove">通过</button>
+          <button class="btn reject" size="mini" data-id="{{item.id}}" bindtap="onReject">拒绝</button>
+        </view>
+        <view class="status-tag" wx:else>
+          <text class="tag {{tab}}">{{tab === 'approved' ? '已通过' : '已拒绝'}}</text>
+          <text class="reason" wx:if="{{item.auditReason}}">{{item.auditReason}}</text>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view class="empty" wx:if="{{posts.length === 0}}">暂无数据</view>
+</view>

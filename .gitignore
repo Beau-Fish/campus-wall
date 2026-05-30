@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+*.pem
+*.log
+uploads/
+.generated/
+.DS_Store
+Thumbs.db

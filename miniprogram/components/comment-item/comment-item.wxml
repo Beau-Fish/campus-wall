@@ -1,0 +1,14 @@
+<view class="comment">
+  <image class="avatar" src="{{comment.user.avatar || '/images/default-avatar.png'}}" mode="aspectFill" />
+  <view class="body">
+    <text class="nickname">{{comment.user.nickname}}</text>
+    <text class="content">{{comment.content}}</text>
+    <view class="footer">
+      <text class="time">{{timeText}}</text>
+      <view class="actions">
+        <text class="action">赞 {{comment.likeCount}}</text>
+        <text class="action" bindtap="onReply">回复</text>
+      </view>
+    </view>
+  </view>
+</view>

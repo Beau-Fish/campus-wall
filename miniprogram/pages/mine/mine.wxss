@@ -1,0 +1,152 @@
+.page {
+  padding: 24rpx;
+  background: #f2f2f7;
+  min-height: 100vh;
+}
+
+/* ===== 用户头部 ===== */
+.user-header {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 28rpx 24rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+}
+.user-avatar {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+  background: #f2f2f7;
+  flex-shrink: 0;
+}
+.user-info {
+  flex: 1;
+}
+.user-name {
+  font-size: 30rpx;
+  color: #1c1c1e;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 4rpx;
+}
+.user-id {
+  font-size: 22rpx;
+  color: #aeaeb2;
+}
+.edit-link {
+  font-size: 24rpx;
+  color: #8e8e93;
+  flex-shrink: 0;
+}
+
+/* ===== 数据统计 ===== */
+.stats-row {
+  display: flex;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 24rpx 0;
+  margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+}
+.stat-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-right: 0.5px solid #f2f2f7;
+}
+.stat-item:last-child {
+  border-right: none;
+}
+.stat-num {
+  font-size: 36rpx;
+  color: #1c1c1e;
+  font-weight: 700;
+  margin-bottom: 4rpx;
+}
+.stat-label {
+  font-size: 22rpx;
+  color: #8e8e93;
+}
+
+/* ===== 校园认证 ===== */
+.verify-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+}
+.verify-left {
+  display: flex;
+  align-items: center;
+}
+.verify-icon {
+  font-size: 32rpx;
+  color: #34C759;
+  margin-right: 14rpx;
+}
+.verify-text {
+  font-size: 28rpx;
+  color: #1c1c1e;
+  font-weight: 500;
+}
+.verify-status {
+  font-size: 24rpx;
+  color: #aeaeb2;
+}
+
+/* ===== 菜单卡片 ===== */
+.menu-card {
+  background: #fff;
+  border-radius: 20rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+.menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 24rpx;
+}
+.menu-left {
+  display: flex;
+  align-items: center;
+}
+.menu-icon {
+  width: 44rpx;
+  height: 44rpx;
+  line-height: 44rpx;
+  text-align: center;
+  font-size: 28rpx;
+  margin-right: 16rpx;
+  border-radius: 10rpx;
+}
+.icon-rules { background: #1c1c1e; color: #fff; }
+.icon-share { background: rgba(52, 199, 89, 0.12); color: #34C759; }
+.icon-business { background: rgba(0, 122, 255, 0.12); color: #007AFF; }
+.icon-contact { background: rgba(52, 199, 89, 0.12); color: #34C759; }
+.icon-feedback { background: rgba(255, 149, 0, 0.12); color: #FF9500; }
+.icon-clear { background: rgba(255, 59, 48, 0.1); color: #FF3B30; }
+.icon-relogin { background: rgba(0, 122, 255, 0.12); color: #007AFF; }
+
+.menu-text {
+  font-size: 28rpx;
+  color: #1c1c1e;
+}
+.menu-arrow {
+  font-size: 28rpx;
+  color: #c7c7cc;
+}
+.menu-split {
+  height: 0.5px;
+  background: #f2f2f7;
+  margin-left: 84rpx;
+}
